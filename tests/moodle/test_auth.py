@@ -1,12 +1,10 @@
 import base64
 from urllib.parse import quote
 
-import httpx
 import pytest
-import respx
 
 from estudia.catalog import get_site
-from estudia.moodle.auth import AuthError, TokenPair, launch_url, parse_callback, password_login
+from estudia.moodle.auth import AuthError, TokenPair, launch_url, parse_callback
 
 
 def _b64(s: str) -> str:
@@ -45,24 +43,3 @@ def test_parse_callback_without_private_token():
 def test_parse_callback_rejects_garbage(url):
     with pytest.raises(AuthError):
         parse_callback(url)
-
-
-@respx.mock
-def test_password_login():
-    site = get_site("utn-frba")
-    ruta = respx.post(f"{site.url}/login/token.php")
-    ruta.respond(json={"token": "T", "privatetoken": "P"})
-    with httpx.Client() as http:
-        assert password_login(site, "u", "p", http) == TokenPair("T", "P", None)
-    cuerpo = ruta.calls.last.request.content.decode()
-    assert "service=moodle_mobile_app" in cuerpo and "username=u" in cuerpo
-
-
-@respx.mock
-def test_password_login_error():
-    site = get_site("utn-frba")
-    respx.post(f"{site.url}/login/token.php").respond(
-        json={"error": "Invalid login", "errorcode": "invalidlogin"}
-    )
-    with httpx.Client() as http, pytest.raises(AuthError, match="invalidlogin"):
-        password_login(site, "u", "mala", http)

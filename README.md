@@ -7,7 +7,7 @@
 Gratis, de código abierto y corre en tu PC. Hecho por un estudiante del ingreso a la UTN.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-2a2c2e)](LICENSE)
-[![Estado: etapa 1](https://img.shields.io/badge/estado-etapa%203%20·%20FRBA-c4532b)](#roadmap)
+[![Estado: etapa 3](https://img.shields.io/badge/estado-etapa%203%20·%20FRBA-c4532b)](#roadmap)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-2a2c2e)](https://www.python.org/)
 
 <img src="docs/img/estudia-demo.gif" alt="Recorrido por Estudia: el inicio muestra el próximo examen y el tema más flojo; en la práctica se responde mal, aparece la explicación con el minuto de la clase, se responde bien, se ve el resultado y se abre un resumen en Materiales." width="860">
@@ -15,6 +15,12 @@ Gratis, de código abierto y corre en tu PC. Hecho por un estudiante del ingreso
 <sub>Recorrido real por la app, con datos de ejemplo de tres materias.</sub>
 
 </div>
+
+> **In English.** Estudia is a local-first study app for university students in Argentina. It reads the course material from the student's Moodle campus (lecture videos, PDFs and slides), uses Gemini to turn it into summaries and verified practice questions, and schedules reviews and mock exams around the real exam dates.
+>
+> - **Stack:** Python 3.12 + FastAPI backend, React + TypeScript (Vite) frontend, SQLite, SymPy to check every numeric answer, yt-dlp for lectures.
+> - **Security:** secrets (Moodle token, AI key) live in the OS keyring, never on disk; the server binds to `127.0.0.1` only, with Host-header checks against DNS rebinding and an Origin guard against CSRF; untrusted PDFs and slides are parsed in a separate, memory-limited sandbox process.
+> - **Shipping:** a Windows installer built and smoke-tested in GitHub Actions and published to Releases, plus CI on Ubuntu and Windows (pytest, Vitest and the web build); ruff and mypy are configured in `pyproject.toml`.
 
 ## Por qué
 
@@ -297,6 +303,14 @@ Si Estudia te sirve, o te sirve la idea, dejale una estrella al repo. Nos ayuda 
 **¿Anda en el celular?** No. Es para PC, porque procesar las clases necesita la compu prendida un rato.
 
 **¿Por qué Gemini?** Porque tiene un plan gratis y puede mirar los videos de YouTube directamente, que es como viene el material de muchas cátedras. Claude y ChatGPT llegan en la etapa 4.
+
+## Aviso legal / Disclaimer
+
+- **Descargas.** Si activás la descarga de videos, Estudia usa yt-dlp con tu usuario. Bajar material es tu decisión y tu responsabilidad: respetá los términos del campus, de la plataforma de video y de tu cátedra.
+- **El material es de la cátedra.** Los derechos sobre las clases, apuntes y parciales son de sus autores. Estudia los procesa solo para tu estudio personal y no los publica ni los redistribuye.
+- **No es oficial.** Estudia es un proyecto independiente y no es una herramienta oficial de la UTN ni de la UBA, ni está avalada por ellas.
+
+*In short: video downloads through yt-dlp are the user's responsibility, course material belongs to its authors, and this is not an official UTN or UBA tool.*
 
 ## Licencia
 

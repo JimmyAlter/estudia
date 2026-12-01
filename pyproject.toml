@@ -49,3 +49,25 @@ filterwarnings = [
     "ignore:'_UnionGenericAlias' is deprecated:DeprecationWarning:google.genai",
     "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:cached_property",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Los fixtures de pytest se importan y se reciben como parámetro con el mismo nombre.
+"tests/**" = ["F811"]
+# conftest arregla el entorno antes de importar.
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/estudia"]
+ignore_missing_imports = true
+# Arranca permisivo: con estos códigos prendidos hoy salen ~90 avisos (muchos, Optional sin
+# chequear y APIs de Windows vistas desde Linux). Se van prendiendo de a uno.
+disable_error_code = ["attr-defined", "union-attr", "assignment", "arg-type", "var-annotated",
+                      "return-value", "index", "operator", "misc"]

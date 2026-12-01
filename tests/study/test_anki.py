@@ -85,7 +85,10 @@ def test_stable_ids(conn, tmp_path):
     assert ca.execute("SELECT guid FROM notes ORDER BY guid").fetchall() == \
         cb.execute("SELECT guid FROM notes ORDER BY guid").fetchall()
     assert ca.execute("SELECT mid FROM notes").fetchone() == cb.execute("SELECT mid FROM notes").fetchone()
-    decks = lambda c: sorted(json.loads(c.execute("SELECT decks FROM col").fetchone()[0]))
+
+    def decks(c):
+        return sorted(json.loads(c.execute("SELECT decks FROM col").fetchone()[0]))
+
     assert decks(ca) == decks(cb)
     assert len(decks(ca)) == 3  # los dos cursos y el mazo por defecto
 

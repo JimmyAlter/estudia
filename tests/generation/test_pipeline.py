@@ -1226,7 +1226,7 @@ def test_typed_acceptance_check_timeout_discards_the_question(conn, monkeypatch)
     add_material(conn, 1, "v1")
     a = analysis([q_with("indeciso", ["√2", "1.4", "2", "1"], check_expr="sqrt(2)"),
                   q_with("sin check", ["a", "b", "c", "d"])])
-    res = process_material(conn, FakeProvider({"v1": a}, lambda s, o: 0), 1)
+    process_material(conn, FakeProvider({"v1": a}, lambda s, o: 0), 1)
     assert [r["stem"] for r in conn.execute("SELECT stem FROM question")] == ["sin check"]
 
 
@@ -1612,7 +1612,6 @@ def test_unexpected_error_in_a_multiclass_batch_keeps_originals_after_worker_tri
     import time as time_module
 
     from estudia.generation import pipeline, variants as variants_module, verify
-    from estudia.generation.pipeline import verify_batch
     from estudia.generation.verify import WorkerUnavailable
 
     def sick(payload):
