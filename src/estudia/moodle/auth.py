@@ -1,11 +1,9 @@
-"""Autenticación contra Moodle: lanzamiento por navegador, callback y token.php."""
+"""Autenticación contra Moodle: lanzamiento por navegador y callback."""
 
 import base64
 import binascii
 from dataclasses import dataclass
 from urllib.parse import quote, unquote
-
-import httpx
 
 from estudia.catalog import Site
 
@@ -48,18 +46,3 @@ def parse_callback(url: str) -> TokenPair:
     firma = partes[0] or None
     privado = partes[2] if len(partes) > 2 and partes[2] else None
     return TokenPair(token=partes[1], private_token=privado, signature=firma)
-
-
-def password_login(site: Site, username: str, password: str, http: httpx.Client) -> TokenPair:
-    respuesta = http.post(
-        f"{site.url.rstrip('/')}/login/token.php",
-        data={"username": username, "password": password, "service": "moodle_mobile_app"},
-    )
-    try:
-        datos = respuesta.json()
-    except ValueError as exc:
-        raise AuthError("respuesta inválida") from exc
-    if not isinstance(datos, dict) or not datos.get("token"):
-        codigo = datos.get("errorcode") if isinstance(datos, dict) else None
-        raise AuthError(codigo or "sin token")
-    return TokenPair(token=datos["token"], private_token=datos.get("privatetoken"))
