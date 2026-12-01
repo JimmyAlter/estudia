@@ -128,7 +128,7 @@ def test_ics_includes_enrollment_open_and_close(conn):
     assert "UID:estudia-enroll-close-4@estudia.local" in lines
     assert "SUMMARY:Abre la inscripción: Inscripción a finales · Álgebra\\, Cálculo\\; I" in lines
     assert "SUMMARY:Cierra la inscripción: Inscripción a finales · Álgebra\\, Cálculo\\; I" in lines
-    assert not any(l.startswith("UID:estudia-exam-") for l in lines)
+    assert not any(line.startswith("UID:estudia-exam-") for line in lines)
     opened = lines.index("UID:estudia-enroll-open-4@estudia.local")
     assert lines[opened + 2] == "DTSTART:" + _ics_utc(NOW + DAY)
     assert lines[opened + 3] == "DTEND:" + _ics_utc(NOW + DAY + 30 * 60)

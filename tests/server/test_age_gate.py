@@ -4,10 +4,10 @@ from fastapi.testclient import TestClient
 
 from estudia.db import connect
 from estudia.secrets import set_secret
-from estudia.server.app import AGE_KEY, Jobs, _kv_set, create_app
+from estudia.server.app import AGE_KEY, _kv_set, create_app
 from fakes import FakeProvider
 from test_app import BASE, PORT, SITE_ID, FakeMoodle
-from test_retry import ScriptedProvider, analysis
+from test_retry import analysis
 
 OTHER_KEY = "AIza" + "o" * 35
 

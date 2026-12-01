@@ -51,7 +51,7 @@ def test_calibration_rates_per_level(conn):
     answers(conn, 6, 1, 3)
     cal = calibration(conn)
     assert (cal.total, cal.missing) == (20, 0)
-    assert [(l.label, l.confidence, l.answers) for l in cal.levels] == [("Seguro", 2, 14), ("Me parece", 1, 6)]
+    assert [(lv.label, lv.confidence, lv.answers) for lv in cal.levels] == [("Seguro", 2, 14), ("Me parece", 1, 6)]
     assert cal.levels[0].hit_rate == pytest.approx(10 / 14)
     assert cal.levels[1].hit_rate == pytest.approx(0.5)
 
@@ -63,7 +63,7 @@ def test_calibration_ignores_pretest_and_null_confidence(conn):
     assert calibration(conn).total == 0
     answers(conn, 20, 0, 5)
     cal = calibration(conn)
-    assert cal.total == 20 and [l.label for l in cal.levels] == ["Adiviné"]
+    assert cal.total == 20 and [lv.label for lv in cal.levels] == ["Adiviné"]
 
 
 def test_predictions_against_real_grade(conn):

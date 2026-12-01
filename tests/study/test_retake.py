@@ -21,7 +21,6 @@ from estudia.study.planner import (
     plan_health,
     replan,
     retake_topics,
-    sessions,
     set_availability,
 )
 from estudia.study.srs import (
