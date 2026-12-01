@@ -9,6 +9,19 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Lint (ruff y mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: ruff
+        run: uvx ruff@0.17.6 check .
+      - name: mypy
+        run: uv run --with mypy==2.4.1 mypy
+
   python:
     name: Python (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
